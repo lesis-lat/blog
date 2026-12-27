@@ -225,7 +225,7 @@ test("every page only loads its files from this site", ({ isMobile }) => {
     .filter((file) => /\.(html|css)$/.test(file))
     .flatMap((file) => {
       const text = readFileSync(`_site/${file}`, "utf8");
-      const tags = text.match(/<(?:script|img|source|video|audio|iframe|embed|object)\b[^>]*>|<link\b[^>]*rel="?(?:stylesheet|preload|modulepreload|icon|preconnect)[^>]*>/g) ?? [];
+      const tags = text.match(/<(?:script|img|source|video|audio|iframe|embed|object)\b[^>]*>|<link\b[^>]*rel="?(?:stylesheet|preload|modulepreload|icon|preconnect)[^>]*>/gi) ?? [];
       const loads = [...tags.map((tag) => tag.match(/\s(?:src|srcset|poster|href|data)="?(?:https?:)?\/\/[^\s">]+/)?.[0]), ...(text.match(/url\(["']?(?:https?:)?\/\/[^)]+/g) ?? [])];
       return loads.filter(Boolean).map((load) => `${file}: ${load}`);
     });
