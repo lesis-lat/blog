@@ -3,9 +3,22 @@ export interface Redirect {
   target: string;
 }
 
+function isRedirect(value: unknown): value is Redirect {
+  if (!value || typeof value !== "object") return false;
+  const candidate = value as { legacy?: unknown; target?: unknown };
+  return (
+    Array.isArray(candidate.legacy) &&
+    candidate.legacy.every((entry) => typeof entry === "string") &&
+    typeof candidate.target === "string" &&
+    candidate.target.startsWith("/")
+  );
+}
+
 export function parseRedirects(json: string | null | undefined): Redirect[] {
   try {
-    return JSON.parse(json ?? "[]") as Redirect[];
+    const parsed: unknown = JSON.parse(json ?? "[]");
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(isRedirect);
   } catch {
     return [];
   }
