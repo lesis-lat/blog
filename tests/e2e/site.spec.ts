@@ -219,6 +219,21 @@ test("the menus open with a transition, unless the visitor prefers less motion",
   expect(await duration()).toBeLessThan(0.001);
 });
 
+test.describe("old addresses", () => {
+  for (const { old, current } of [
+    { old: "/en/2026/10/11/never-the-same-ip-twice-cloudflare-workers/", current: "/blog/cf-proxy-ip-rotation-with-cloudflare-workers/" },
+    { old: "/2026/06/29/nossa-primeira-observação-de-um-grupo-malicioso-assistido-por-IA/", current: "/blog/nossa-primeira-observa%C3%A7%C3%A3o-de-um-grupo-malicioso-assistido-por-ia/" },
+  ]) {
+    test(`${old} goes to the article`, async ({ page, problems }) => {
+      await page.goto(old);
+      await page.waitForURL(`**${current}`);
+      await expect(page.locator("h1")).toBeVisible();
+      expect(problems).toEqual(["Failed to load resource: the server responded with a status of 404 (Not Found)"]);
+      problems.length = 0;
+    });
+  }
+});
+
 test("every page only loads its files from this site", ({ isMobile }) => {
   test.skip(isMobile, "The files are the same on every screen.");
   const external = readdirSync("_site", { recursive: true, encoding: "utf8" })

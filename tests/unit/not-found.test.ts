@@ -14,6 +14,17 @@ test.each(["/", "/other/", "/2026/01/02/ab/", "/blog/b/", "/blog/b.html"])("%s i
   expect(findRedirect(path, entries)).toBeUndefined();
 });
 
+test.each(["/2026/01/02/ação/", "/2026/01/02/a%C3%A7%C3%A3o/"])("%s matches an old address with accents", (path) => {
+  const accented = [{ legacy: ["/2026/01/02/ação/"], target: "/blog/a%C3%A7%C3%A3o/" }];
+  expect(findRedirect(path, accented)).toBe("/blog/a%C3%A7%C3%A3o/");
+  expect(findRedirect(path, [{ legacy: ["/2026/01/02/a%C3%A7%C3%A3o/"], target: "/blog/x/" }])).toBe("/blog/x/");
+});
+
+test("a broken escape in the address is compared as it is", () => {
+  expect(findRedirect("/%E0%A4%A/", entries)).toBeUndefined();
+  expect(findRedirect("/%E0%A4%A/", [{ legacy: ["/%E0%A4%A/"], target: "/blog/x/" }])).toBe("/blog/x/");
+});
+
 test("parseRedirects survives missing or broken data", () => {
   expect(parseRedirects(JSON.stringify(entries))).toEqual(entries);
   expect(parseRedirects(null)).toEqual([]);

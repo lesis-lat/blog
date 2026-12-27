@@ -28,10 +28,18 @@ function trimSlashes(path: string): string {
   return path.replace(/\/+$/, "") || "/";
 }
 
+function decode(path: string): string {
+  try {
+    return decodeURI(path);
+  } catch {
+    return path;
+  }
+}
+
 export function findRedirect(pathname: string, entries: readonly Redirect[]): string | undefined {
-  const path = trimSlashes(pathname);
+  const path = trimSlashes(decode(pathname));
   return entries.find(({ legacy, target }) =>
-    legacy.map(trimSlashes).some((old) => old !== trimSlashes(target) && (path === old || path === `${old}.html`)),
+    legacy.map((old) => trimSlashes(decode(old))).some((old) => old !== trimSlashes(target) && (path === old || path === `${old}.html`)),
   )?.target;
 }
 
