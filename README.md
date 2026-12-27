@@ -99,7 +99,7 @@ Edit `_config.yml` to customize:
 - Author information
 - Social media accounts
 - Base URL and site URL
-- Analytics tracking
+- Cookie notice, with analytics only after consent
 - Default OG image for social sharing
 
 ## Writing Posts
@@ -237,7 +237,7 @@ Pull requests are automatically created and require review before merging. Updat
 
 ## Performance
 
-- Minified HTML, CSS and JavaScript, loaded only on the pages that use it; Google Analytics loads on the first interaction or after three seconds.
+- Minified HTML, CSS and JavaScript, loaded only on the pages that use it; Google Analytics loads only after the reader accepts it in the cookie notice.
 - Self-hosted IBM Plex Sans and Mono subsets in WOFF2, with the main face preloaded.
 - Post images in WebP with explicit dimensions and lazy loading; author photos at 176×176 px.
 - Narration at 64 kbps mono, `preload="none"`, cached at the Cloudflare edge and versioned by content hash.

@@ -1,4 +1,4 @@
-import { initAnalytics } from "./modules/analytics.ts";
+import { initCookieNotice } from "./modules/cookie-notice.ts";
 import { initMenu, initStickyHeader } from "./modules/header.ts";
 import { initLanguageMenu } from "./modules/language-menu.ts";
 import { loadOnFirstPointerMove } from "./modules/pointer-effect.ts";
@@ -11,4 +11,4 @@ if (header) {
   if (languages) initLanguageMenu(languages);
 }
 loadOnFirstPointerMove(async () => (await import("./modules/scan.ts")).initScan());
-initAnalytics();
+initCookieNotice();
