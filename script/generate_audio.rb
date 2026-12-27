@@ -50,6 +50,7 @@ TYPOGRAPHIC_SYMBOLS = {
   laquo: "«", raquo: "»", laquo_space: "« ", raquo_space: " »"
 }.freeze
 SILENT_HTML = %w[audio iframe img noscript picture script style sup svg video].freeze
+CHART_INCLUDE = /\{%-?\s*include\s+\S*chart\S*\s[^%]*?\balt="([^"]*)"[^%]*%\}/
 HTML_CONTAINERS = %w[article aside blockquote dd details div dl figure footer header li main nav ol section ul].freeze
 HTML_BLOCKS = (HTML_CONTAINERS + %w[dt figcaption h1 h2 h3 h4 h5 h6 img p picture pre summary table]).freeze
 KRAMDOWN_BLOCKS = %i[blockquote codeblock dl header hr ol p table ul].freeze
@@ -291,7 +292,7 @@ class AudioGenerator
     audio = @translations.fetch(post.lang).fetch("audio")
     notes = { code: audio.fetch("spoken_code"), table: audio.fetch("spoken_table"), links: audio.fetch("spoken_links"),
               image: audio.fetch("spoken_image"), image_alt: audio.fetch("spoken_image_alt") }
-    body = SpeechText.new(notes).paragraphs(markdown)
+    body = SpeechText.new(notes).paragraphs(markdown.gsub(CHART_INCLUDE) { "![#{Regexp.last_match(1)}](chart)" })
     body.shift if normalize(body.first) == normalize(post.title)
 
     intro = [post.title.match?(/[.!?]\z/) ? post.title : "#{post.title}."]

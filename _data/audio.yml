@@ -277,7 +277,7 @@ strengthening-community:
 vulnerability-economics:
   en:
     url: "/assets/audio/vulnerability-economics/en.mp3"
-    hash: 57af1dc643d47c56
+    hash: ab57fa7882835a55
     duration: 1044
     size: 8351880
     model: eleven_v4
@@ -285,7 +285,7 @@ vulnerability-economics:
     generated_at: '2026-10-12T13:34:56Z'
   es:
     url: "/assets/audio/vulnerability-economics/es.mp3"
-    hash: 6285bafcae0103d3
+    hash: 4d8ae05932354822
     duration: 1311
     size: 10487913
     model: eleven_v4
@@ -293,7 +293,7 @@ vulnerability-economics:
     generated_at: '2026-10-12T13:35:56Z'
   pt:
     url: "/assets/audio/vulnerability-economics/pt.mp3"
-    hash: a3e557cc37ea2dbd
+    hash: ad6986a71d451016
     duration: 1288
     size: 10301078
     model: eleven_v4
@@ -327,7 +327,7 @@ vulnerability-state-machine:
 writing-security-reports:
   en:
     url: "/assets/audio/writing-security-reports/en.mp3"
-    hash: 95f9957ed1ee1ae0
+    hash: baf42daa1e2b696f
     duration: 455
     size: 3639606
     model: eleven_v4
