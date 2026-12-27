@@ -20,6 +20,13 @@ test("parseRedirects survives missing or broken data", () => {
   expect(parseRedirects("{")).toEqual([]);
 });
 
+test("parseRedirects drops anything that is not a redirect to this site", () => {
+  const good = { legacy: ["/old/"], target: "/new/" };
+  const bad = [null, "text", 1, {}, { legacy: "/old/", target: "/new/" }, { legacy: [1], target: "/new/" }, { legacy: ["/old/"], target: 1 }, { legacy: ["/old/"], target: "https://example.com/" }];
+  expect(parseRedirects(JSON.stringify([...bad, good]))).toEqual([good]);
+  expect(parseRedirects(JSON.stringify({ legacy: ["/old/"], target: "/new/" }))).toEqual([]);
+});
+
 test.each([
   ["/en/x", "pt-BR", "en"],
   ["/es", "en-US", "es"],

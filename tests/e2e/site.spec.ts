@@ -21,11 +21,11 @@ for (const { path } of pages) {
 test("the HTML is minified, has no inline code and carries the agent notice in base64", () => {
   expect(pages.length).toBeGreaterThanOrEqual(50);
   for (const { path, html } of pages) {
-    const encoded = /<!-- ([A-Za-z0-9+/]{40,}=*) -->/.exec(html)?.[1] ?? "";
+    const encoded = /<!--\s*([A-Za-z0-9+/]{40,}={0,2})\s*-->/.exec(html)?.[1] ?? "";
     expect.soft(Buffer.from(encoded, "base64").toString("utf8"), path).toContain("https://blog.lesis.lat/agent-check/");
-    const chrome = html.replace(/<pre[\s\S]*?<\/pre>|<code[\s\S]*?<\/code>/g, "");
+    const chrome = html.replace(/<pre\b[\s\S]*?<\/pre\b[^>]*>|<code\b[\s\S]*?<\/code\b[^>]*>/gi, "");
     expect.soft(chrome, path).not.toContain("autonomous agents and AI");
-    expect.soft(chrome, path).not.toMatch(/<style|<[^>]+\sstyle="|<[^>]+\son[a-z]+="|<script>/);
+    expect.soft(chrome, path).not.toMatch(/<style\b|<[^>]+\sstyle\s*=|<[^>]+\son[a-z]+\s*=|<script\b(?![^>]*\s(?:src|type)\s*=)/i);
     expect.soft(chrome, path).not.toMatch(/\n\s*\n|\n {2,}/);
   }
 });
