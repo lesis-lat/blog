@@ -1,6 +1,6 @@
 # Security Policy
 
-This repository holds the static site published at https://blog.lesis.lat. It has no server-side code and stores no user data; the newsletter form posts to Kit, page views are measured by Google Analytics, and the clap button talks to applause-button.com.
+This repository holds the static site published at https://blog.lesis.lat. It has no server-side code and stores no user data; the newsletter form posts to Kit and page views are measured by Google Analytics.
 
 ## Reporting a vulnerability
 

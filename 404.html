@@ -4,15 +4,20 @@ layout: default
 title: "404"
 ---
 {% include i18n.html %}
-<div class="not-found">
-  <h1>404</h1>
+<section class="band closing tall" aria-label="404">
+  {% include switchboard.html %}
+  <div class="wrap">
+    <p class="n">404</p>
   {%- for language in site.data.translations %}
-  <div lang="{{ language[1].html_lang }}" data-not-found-lang="{{ language[0] }}"{% if language[0] != current_lang %} hidden{% endif %}>
-    <p><strong>{{ language[1].not_found_title }}</strong></p>
-    <p>{{ language[1].not_found_text }}</p>
-  </div>
+    <div lang="{{ language[1].html_lang }}" data-not-found-lang="{{ language[0] }}"{% if language[0] != current_lang %} hidden{% endif %}>
+      <h1>{{ language[1].not_found_title }}</h1>
+      <p class="intro">{{ language[1].not_found_text }}</p>
+      <div class="acts"><a class="btn light" href="{{ language[1].home_path | relative_url }}">{{ language[1].posts_heading }} {% include arrow.html %}</a></div>
+    </div>
   {%- endfor %}
-</div>
+  </div>
+  <p class="cap"><span><span class="k">{{ translations.photo.label }}</span>{{ translations.photo.caption }}</span><span class="n">LESIS / 404</span></p>
+</section>
 <script type="application/json" id="not-found-redirects">[
 {%- for post in site.posts -%}
   {%- assign yyyy = post.date | date: "%Y" -%}
@@ -40,4 +45,3 @@ title: "404"
   ]}
 {%- endfor -%}
 ]</script>
-<script src="{{ '/assets/not-found.js' | relative_url }}?v={{ asset_version }}" defer></script>

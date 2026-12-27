@@ -529,10 +529,11 @@ class AudioGenerator
       "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *PCM_INPUT,
       "-af", "#{loudnorm(pcm)}:linear=true", "-ar", SAMPLE_RATE.to_s,
       "-codec:a", "libmp3lame", "-b:a", BITRATE, "-id3v2_version", "3",
+      "-fflags", "+bitexact",
       "-metadata", "title=#{post.title}",
       "-metadata", "artist=#{post.author || 'LESIS'}",
       "-metadata", "album=LESIS Blog",
-      "-metadata", "comment=AI-generated narration (ElevenLabs #{MODEL})",
+      "-metadata", "comment=AI-generated narration",
       "-f", "mp3", partial,
       stdin_data: pcm, binmode: true
     )

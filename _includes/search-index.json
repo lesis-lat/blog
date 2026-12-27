@@ -1,0 +1,9 @@
+{%- include i18n.html -%}
+{%- assign indexed_posts = site.posts | where: "lang", page.lang -%}
+[
+{%- for post in indexed_posts -%}
+{%- capture post_date -%}{% include date.html date=post.date %}{%- endcapture -%}
+{%- unless forloop.first -%},{%- endunless -%}
+{"url":{{ post.url | relative_url | jsonify }},"title":{{ post.title | jsonify }},"date":{{ post_date | strip | jsonify }},"category":{{ post.category | jsonify }},"label":{{ translations.categories[post.category] | default: post.category | jsonify }},"excerpt":{{ post.excerpt | strip_html | truncate: 220 | jsonify }}}
+{%- endfor -%}
+]

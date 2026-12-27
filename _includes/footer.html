@@ -1,61 +1,53 @@
-{%- assign social_instagram = translations.footer.social | replace: "{network}", "Instagram" -%}
-{%- assign social_twitter = translations.footer.social | replace: "{network}", "Twitter" -%}
-{%- assign social_github = translations.footer.social | replace: "{network}", "GitHub" -%}
-{%- assign social_linkedin = translations.footer.social | replace: "{network}", "LinkedIn" -%}
+{%- assign footer = site.data.footer[current_lang] -%}
 <footer class="site-footer">
-  <div class="site-footer-inner">
+  <div class="wrap site-footer-inner">
     <div class="site-footer-cols">
       <div>
-        <h3>{{ translations.footer.navigation }}</h3>
+        <h2>{{ site.short_title | escape }}</h2>
         <a href="{{ translations.home_path | relative_url }}">{{ translations.posts_heading }}</a>
         <a href="{{ translations.about_path | relative_url }}">{{ translations.footer.about }}</a>
-        {%- assign footer_feed_path = '/feed/' | append: current_lang | append: '.xml' %}
-        <a href="{{ footer_feed_path | relative_url }}">{{ translations.footer.rss }}</a>
-        <a href="{{ translations.main_site }}/newsletter/">{{ translations.footer.newsletter }}</a>
-        <a href="{{ translations.main_site }}/privacy-policy.html">{{ translations.footer.privacy }}</a>
-        <a href="{{ translations.main_site }}/terms-of-use.html">{{ translations.footer.terms }}</a>
+        <a href="{{ footer.newsletter.url }}">{{ footer.newsletter.label }}</a>
+        <a href="{{ feed_path | relative_url }}">{{ translations.footer.rss }}</a>
       </div>
       <div>
-        <h3>{{ translations.footer.company }}</h3>
-        <a href="{{ translations.main_site }}/">{{ translations.footer.website }}</a>
-        <a href="{{ translations.main_site }}/partnership/">{{ translations.footer.partnership }}</a>
-        <a href="{{ translations.main_site }}/press.html">{{ translations.footer.press }}</a>
-        <a href="https://trainings.lesis.lat/">{{ translations.footer.trainings }}</a>
-        <a href="https://platform.lesis.lat/app/login" target="_blank" rel="noopener noreferrer">{{ translations.footer.client_login }}</a>
+        <h2>{{ footer.topics }}</h2>
+        {% assign topics = site.posts | where: "lang", current_lang | map: "category" | uniq | sort %}
+        {% for topic in topics %}
+        <a href="{{ translations.home_path | relative_url }}?category={{ topic }}">{{ translations.categories[topic] }}</a>
+        {% endfor %}
       </div>
       <div>
-        <h3>{{ translations.footer.contact }}</h3>
+        <h2>LESIS</h2>
+        {% for link in footer.links %}
+        <a href="{{ link.url }}">{{ link.label }}</a>
+        {% endfor %}
+      </div>
+      <div>
+        <h2>{{ footer.contact }}</h2>
         <a href="mailto:contact@lesis.lat">contact@lesis.lat</a>
         <a href="mailto:business@lesis.lat">business@lesis.lat</a>
         <a href="mailto:media@lesis.lat">media@lesis.lat</a>
         <a href="mailto:security@lesis.lat">security@lesis.lat</a>
-        <ul class="social-icons">
-          <li><a href="https://www.instagram.com/lesis.lat/" target="_blank" rel="noopener noreferrer" aria-label="{{ social_instagram }}">{% include icon.html name="instagram" %}</a></li>
-          <li><a href="https://x.com/lesis_lat" target="_blank" rel="noopener noreferrer" aria-label="{{ social_twitter }}">{% include icon.html name="twitter" %}</a></li>
-          <li><a href="https://github.com/lesis-lat" target="_blank" rel="noopener noreferrer" aria-label="{{ social_github }}">{% include icon.html name="github" %}</a></li>
-          <li><a href="https://www.linkedin.com/company/lesis-lat/" target="_blank" rel="noopener noreferrer" aria-label="{{ social_linkedin }}">{% include icon.html name="linkedin" %}</a></li>
-        </ul>
+        {% include social-icons.html %}
       </div>
     </div>
     <div class="site-footer-meta">
-      <p class="site-footer-legal">{{ translations.footer.legal }}</p>
+      <p class="site-footer-legal">{{ footer.legal_before }} <svg viewBox="0 0 16 16" width="11" height="11" role="img" aria-label="{{ footer.legal_heart }}"><path d="M8 14s-5.5-3.4-5.5-7.2C2.5 4.6 4 3 5.8 3 7 3 7.7 3.7 8 4.4 8.3 3.7 9 3 10.2 3 12 3 13.5 4.6 13.5 6.8 13.5 10.6 8 14 8 14z" fill="currentColor"/></svg> {{ footer.legal_after }}</p>
       <ul class="site-footer-lang">
-        {%- for language in site.data.translations %}
-        {%- case language[0] -%}
-          {%- when 'pt' -%}{%- assign footer_lang_href = alt_pt_path -%}
-          {%- when 'en' -%}{%- assign footer_lang_href = alt_en_path -%}
-          {%- when 'es' -%}{%- assign footer_lang_href = alt_es_path -%}
-        {%- endcase -%}
-        {%- assign footer_lang_href = footer_lang_href | default: language[1].home_path %}
-        <li><a href="{{ footer_lang_href | relative_url }}" hreflang="{{ language[1].html_lang }}" lang="{{ language[1].html_lang }}"{% if language[0] == current_lang %} aria-current="page"{% endif %}>{{ language[1].language_name }}</a></li>
+        {%- for code in codes %}
+        {%- assign language = site.data.translations[code] -%}
+        {%- case code -%}
+        {%- when 'pt' -%}{%- assign lang_href = alt_pt_path -%}
+        {%- when 'en' -%}{%- assign lang_href = alt_en_path -%}
+        {%- when 'es' -%}{%- assign lang_href = alt_es_path -%}
+        {%- endcase %}
+        <li><a href="{{ lang_href | default: language.home_path | relative_url }}" hreflang="{{ language.html_lang }}" lang="{{ language.html_lang }}"{% if code == current_lang %} aria-current="page"{% endif %}>{{ language.language_name }}</a></li>
         {%- endfor %}
       </ul>
     </div>
   </div>
+  <a href="/internal/" rel="nofollow" tabindex="-1" aria-hidden="true" hidden>Internal</a>
   <div class="site-footer-mark" aria-hidden="true">
     <img src="{{ '/assets/images/wordmark-branco.png' | relative_url }}" alt="" width="1348" height="545" loading="lazy" decoding="async">
   </div>
 </footer>
-
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BF7S2MHBGH"></script>
-<script src="{{ '/assets/analytics.js' | relative_url }}?v={{ asset_version }}" defer></script>

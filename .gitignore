@@ -11,3 +11,9 @@ node_modules/
 .DS_Store
 .playwright-cli/
 deliverables/
+assets/scripts/
+coverage/
+reports/
+.stryker-tmp/
+test-results/
+playwright-report/

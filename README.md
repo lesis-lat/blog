@@ -8,7 +8,9 @@ This is the official blog for LESIS, a research laboratory focused on informatio
 
 - Jekyll 4.4 - Static site generator, built by GitHub Actions
 - Ruby 3.2 (`.ruby-version`, pinned by `Gemfile.lock`)
-- SCSS - Stylesheet language
+- SCSS - Stylesheet language, compiled by Jekyll
+- TypeScript - Scripts, bundled and minified by esbuild
+- Vitest, Stryker and Playwright - Unit, mutation and end-to-end tests
 - Visual identity shared with [lesis.lat](https://lesis.lat) (IBM Plex Sans and Mono)
 - jekyll-sitemap for `sitemap.xml` and `robots.txt`; the Atom feeds come from `_includes/atom-feed.xml`
 
@@ -21,10 +23,13 @@ This is the official blog for LESIS, a research laboratory focused on informatio
 │   ├── english/
 │   ├── portuguese/
 │   └── spanish/
+├── _plugins/           # Home page pagination
 ├── _sass/              # Stylesheets
-│   ├── lesis/          # Fonts and tokens from the lesis.lat design
-│   └── blog/           # Layout, home, post and syntax styles
-├── assets/             # Static assets (CSS, images, fonts, narrated audio)
+│   └── blog/           # Home, post and syntax styles
+├── assets/             # Static assets (images, fonts, narrated audio) and the SCSS entry point
+├── src/scripts/        # TypeScript sources
+├── tools/              # Build steps and the local preview server
+├── tests/              # Unit and end-to-end tests
 ├── script/             # Audio narration generator
 ├── _data/              # Translation and configuration data
 ├── _config.yml         # Site configuration
@@ -37,7 +42,7 @@ This is the official blog for LESIS, a research laboratory focused on informatio
 - Responsive design with mobile optimization
 - Per-page metadata (description, Open Graph, Twitter cards) and JSON-LD: `WebSite` on the home pages, `BlogPosting` with author, publisher and audio on every post
 - Author profiles from `_data/authors.yml`, with a bio per language
-- Post categorization, search and client-side pagination on the home page
+- Post categories and search on the home page, with real pages (`/en/page/2/`) generated at build time by `_plugins/pagination.rb`; the search reads `/search/<lang>.json`, loaded on the first search
 - Atom feeds per language and a combined one, with the narrated MP3 as an enclosure
 - AI-narrated audio version of every post, in every language
 - Content Security Policy without inline scripts, `security.txt`, and no third-party code besides Google Analytics
@@ -48,6 +53,7 @@ This is the official blog for LESIS, a research laboratory focused on informatio
 
 - Ruby 3.2 (the version in `.ruby-version`)
 - Bundler
+- Node.js (the version in `.nvmrc`)
 
 ### Installation
 
@@ -60,32 +66,30 @@ cd blog
 2. Install dependencies:
 ```bash
 bundle install
+npm ci
 ```
 
 ### Development
 
-Run the local development server:
+Build the site as it is published and serve it at `http://127.0.0.1:4173`:
 
 ```bash
-bundle exec jekyll serve
+npm run build
+node tools/serve.ts
 ```
 
-The site will be available at `http://localhost:4000`
+`npm run build` compiles the TypeScript, runs Jekyll and then processes the HTML: it is minified, CSS and JS links get a content hash, and the notice to AI agents from `_includes/agent-notice.html` is published as base64. The output is in `_site/`.
 
-For verbose output:
-```bash
-bundle exec jekyll serve --verbose
-```
-
-### Build for Production
-
-Generate the static site:
+### Tests
 
 ```bash
-bundle exec jekyll build
+npm run typecheck
+npm test                 # unit tests
+npm run test:mutation    # mutation tests
+npm run test:e2e         # end-to-end tests, after npm run build
 ```
 
-Output will be in the `_site` directory.
+Set `PLAYWRIGHT_CHANNEL=chrome` to use an installed Chrome instead of `npx playwright install chromium`.
 
 ## Configuration
 
@@ -173,8 +177,9 @@ bundle exec ruby script/generate_audio.rb --dry-run --max 999 --text-dir /tmp/le
 
 The site is static, so its attack surface is the browser. The rules that keep it small:
 
-- **No inline scripts.** Every script is a file under `assets/` loaded with `defer`; strings that scripts need come from `data-*` attributes or `<script type="application/json">` blocks, which are never executed. The single exception is the one-line statement in `_layouts/default.html` that adds the `js` class to `<html>` before the first paint; its SHA-256 hash is listed in the policy, so changing that line means recomputing the hash (`printf '%s' "<the statement>" | openssl dgst -sha256 -binary | openssl base64`).
-- **Content Security Policy** in a `<meta http-equiv>` tag in `_layouts/default.html`: scripts only from the site and Google Tag Manager, styles and fonts only from the site, connections only to the site, Google Analytics, Kit (newsletter) and applause-button.com (claps). Adding a third party means adding its origin there.
+- **No inline scripts.** Every script is a module built from `src/scripts/`; the data scripts need comes from `data-*` attributes or `<script type="application/json">` blocks, which are never executed.
+- **Notice to AI agents.** Every page, `robots.txt` and the restricted `/internal/` page tell automated agents that testing is not authorized and ask them to declare themselves.
+- **Content Security Policy** in a `<meta http-equiv>` tag in `_layouts/default.html`: scripts only from the site and Google Tag Manager, styles and fonts only from the site, connections only to the site, Google Analytics and Kit (newsletter). Adding a third party means adding its origin there.
 - **Response headers** cannot be set by GitHub Pages, so they are set in Cloudflare, which proxies `blog.lesis.lat` (*Rules → Transform Rules → Modify Response Header*, host equals `blog.lesis.lat`):
 
   | Header | Value |
@@ -184,7 +189,7 @@ The site is static, so its attack surface is the browser. The rules that keep it
   | `X-Frame-Options` | `DENY` |
   | `Permissions-Policy` | `camera=(), microphone=(), geolocation=(), payment=()` |
 
-  Also in Cloudflare: *SSL/TLS → Edge Certificates → HSTS* with a max-age of 12 months (the current header says 30 days, which the preload list rejects), and *Scrape Shield → Email Address Obfuscation* off, since the addresses in the footer are public and the injected script only hides them from readers without JavaScript. A cache rule that caches `/assets/*` for a year is safe because every stylesheet and script URL carries a `?v=` build token.
+  Also in Cloudflare: *SSL/TLS → Edge Certificates → HSTS* with a max-age of 12 months (the current header says 30 days, which the preload list rejects), and *Scrape Shield → Email Address Obfuscation* off, since the addresses in the footer are public and the injected script only hides them from readers without JavaScript. A cache rule that caches `/assets/*` for a year is safe because the URL of every stylesheet and script built here carries a content hash.
 - **Images without metadata.** Strip EXIF before committing any photo (see *Writing Posts*).
 - **Reports.** `SECURITY.md` and `/.well-known/security.txt` point to security@lesis.lat.
 
@@ -192,14 +197,12 @@ The site is static, so its attack surface is the browser. The rules that keep it
 
 The site uses SCSS with a modular component architecture:
 
-The blog keeps its own structure and uses the visual identity of [lesis.lat](https://lesis.lat): IBM Plex Sans and Mono, black and white with the `#f4f3ef` paper tone, mono uppercase labels, 1px rules and square controls.
+The blog shares the identity of [lesis.lat](https://lesis.lat): the same tokens, fonts, header, buttons, closing photo band and footer. `_sass/_base.scss`, `_header.scss`, `_band.scss` and `_footer.scss` follow the partials in `src/styles/partials/` of `lesis-lat.github.io`; when one changes there, change it here. The footer looks the same but has its own content: blog pages, topics, a few links to the main site (`_data/footer/<lang>.yml`) and contacts.
 
-- `_sass/lesis/` - IBM Plex font faces and colour tokens taken from the lesis.lat stylesheet (`lesis-lat.github.io/assets/css/style.css`).
-- `_sass/blog/_layout.scss` - Page wrapper, header and footer.
 - `_sass/blog/_home.scss` - Post list, search, categories and pagination.
 - `_sass/blog/_post.scss` - Article typography, audio player, sidebar (ask AI, table of contents, notes), share bar, newsletter box and author.
-- `_sass/blog/_syntax.scss` - Code highlighting.
-- `assets/main.scss` - Entry point that loads them.
+- `_sass/blog/_syntax.scss` - Code highlighting. Its class names are one or two letters long (`.n`, `.k`), so never style those outside a parent.
+- `assets/css/style.scss` - Entry point that loads them.
 
 ## Languages
 
@@ -215,17 +218,16 @@ Each language has its own Atom feed at `/feed/pt.xml`, `/feed/en.xml` and `/feed
 
 ## Deployment
 
-Every push to `main` runs `.github/workflows/pages.yml`, which builds the site with the Ruby and gems from `Gemfile.lock` and deploys the result to GitHub Pages; *Settings → Pages → Source* must stay on "GitHub Actions". The build job only reads the repository; the deploy job alone has the `pages` and `id-token` permissions. Actions are pinned to commit SHAs and Dependabot keeps them current.
+Every push to `main` runs `.github/workflows/pages.yml`, which runs `npm run build` with the versions in `Gemfile.lock` and `package-lock.json` and deploys the result to GitHub Pages; *Settings → Pages → Source* must stay on "GitHub Actions". The build job only reads the repository; the deploy job alone has the `pages` and `id-token` permissions. Actions are pinned to commit SHAs and Dependabot keeps them current.
 
 `blog.lesis.lat` is served through Cloudflare in front of GitHub Pages: HTML is passed through, assets are cached at the edge, and the security headers above are added there.
-
-There is no asset build step: the JavaScript under `assets/` is served as written and compressed by Cloudflare, and the SCSS is compiled by Jekyll with `style: compressed`. `README.md`, `SECURITY.md` and `script/` are excluded from the published site.
 
 ## Dependency Management
 
 Dependencies are automatically updated via [Dependabot](https://docs.github.com/en/code-security/dependabot):
 
 - **Ruby gems** (Bundler) - Weekly updates on Mondays at 03:00, separated by type and severity
+- **npm packages** - Weekly updates on Mondays at 03:30
 - **GitHub Actions** - Weekly updates on Mondays at 04:00 with major/minor-patch control
 
 Pull requests are automatically created and require review before merging. Updates are organized into groups:
@@ -235,11 +237,11 @@ Pull requests are automatically created and require review before merging. Updat
 
 ## Performance
 
-- One compressed stylesheet and about 20 KB of first-party JavaScript, all deferred and loaded only on the pages that use it; the clap button loads when the reader reaches the end of the article.
-- Self-hosted IBM Plex Sans and Mono subsets in WOFF2, with the faces used above the fold preloaded.
+- Minified HTML, CSS and JavaScript, loaded only on the pages that use it; Google Analytics loads on the first interaction or after three seconds.
+- Self-hosted IBM Plex Sans and Mono subsets in WOFF2, with the main face preloaded.
 - Post images in WebP with explicit dimensions and lazy loading; author photos at 176×176 px.
 - Narration at 64 kbps mono, `preload="none"`, cached at the Cloudflare edge and versioned by content hash.
-- Stylesheet and script URLs carry a build token (`?v=`), so a deploy never pairs new HTML with a cached old stylesheet.
+- Stylesheet and script URLs carry a content hash, so a deploy never pairs new HTML with an old stylesheet.
 
 ## Browser Support
 
@@ -254,7 +256,7 @@ For contributions, please:
 
 1. Create a new branch from `main`
 2. Make your changes
-3. Test locally with `bundle exec jekyll serve`
+3. Build and run the tests
 4. Create a pull request with a descriptive message
 
 ## License

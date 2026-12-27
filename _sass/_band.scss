@@ -1,0 +1,99 @@
+.band {
+    position: relative;
+    background: var(--night);
+    color: var(--on-night);
+    overflow: hidden;
+}
+
+.band img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.42;
+    filter: grayscale(1) contrast(1.1);
+}
+
+.band::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(10, 10, 10, 0.92) 0%, rgba(10, 10, 10, 0.7) 45%, rgba(10, 10, 10, 0.25) 100%);
+}
+
+.band .wrap {
+    position: relative;
+    z-index: 1;
+    padding-top: clamp(100px, 12vw, 180px);
+    padding-bottom: clamp(64px, 7vw, 96px);
+}
+
+.band h1,
+.band h2 {
+    font-weight: 300;
+    font-size: clamp(30px, 3.2vw, 46px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #fff;
+}
+
+.band .intro {
+    margin-top: 20px;
+    max-width: 50ch;
+    color: var(--on-night);
+    font-size: 16px;
+}
+
+.band .cap {
+    position: relative;
+    z-index: 1;
+    font-size: 13px;
+    color: var(--on-night-muted);
+    padding: 0 var(--pad) 28px;
+    max-width: 1480px;
+    margin: 0 auto;
+}
+
+.band.closing {
+    .wrap {
+        text-align: center;
+    }
+
+    h1,
+    h2,
+    .intro {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .acts {
+        justify-content: center;
+    }
+
+    &::after {
+        background: linear-gradient(180deg, rgba(10, 10, 10, 0.72) 0%, rgba(10, 10, 10, 0.84) 100%);
+    }
+}
+
+.band .cap {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.band .k {
+    display: inline-block;
+    margin-right: 10px;
+    padding: 1px 6px;
+    border: 1px solid currentColor;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.band.tall .wrap {
+    padding-top: clamp(120px, 16vw, 240px);
+    padding-bottom: clamp(120px, 14vw, 200px);
+}

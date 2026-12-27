@@ -1,0 +1,9 @@
+<li class="post-card">
+  <a href="{{ post.url | relative_url }}" class="post-card-link">
+    <span class="post-date">{% include date.html date=post.date %}</span>
+    <h2 class="post-title">{{ post.title | escape }}</h2>
+    <span class="post-category post-category-{{ post.category | slugify }}">{{ translations.categories[post.category] | default: post.category | escape }}</span>
+    <p class="post-excerpt">{{ post.excerpt | strip_html | truncate: 220 }}</p>
+    <span class="read-more">{{ translations.read_more }} →</span>
+  </a>
+</li>

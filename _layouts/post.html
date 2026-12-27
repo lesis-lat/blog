@@ -1,6 +1,7 @@
 ---
 layout: default
 ---
+<div class="wrap">
 <article class="post h-entry">
   {% include i18n.html %}
   {% assign toc_label = translations.table_of_contents | default: 'Table of contents' %}
@@ -21,7 +22,6 @@ layout: default
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "BlogPosting", "headline": {{ page.title | jsonify }}, "description": {{ post_description | jsonify }}, "inLanguage": {{ translations.html_lang | jsonify }}, "datePublished": {{ page.date | date_to_xmlschema | jsonify }}, "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }}, "url": {{ page.url | absolute_url | jsonify }}, "mainEntityOfPage": {{ page.url | absolute_url | jsonify }}, "image": {{ post_image | absolute_url | jsonify }}, "articleSection": {{ translations.categories[page.category] | default: page.category | jsonify }}, "author": {% if author_profile.organization %}{"@type": "Organization", "name": {{ author_profile.name | jsonify }}, "url": {{ author_profile.url | jsonify }}}{% else %}{"@type": "Person", "name": {{ page.author | default: site.author | jsonify }}{% if author_profile.url %}, "url": {{ author_profile.url | jsonify }}{% endif %}}{% endif %}, "publisher": {% include json-ld-organization.html %}{% if post_audio %}, "audio": {"@type": "AudioObject", "name": {{ page.title | jsonify }}, "contentUrl": {{ post_audio.url | absolute_url | jsonify }}, "encodingFormat": "audio/mpeg", "duration": "PT{{ post_audio.duration }}S", "inLanguage": {{ translations.html_lang | jsonify }}}{% endif %}}
   </script>
-  <script type="application/json" id="post-i18n">{"noteLabel": {{ note_label | jsonify }}, "backToSection": {{ back_to_section_label | jsonify }}, "newsletterSuccess": {{ newsletter_success | jsonify }}, "newsletterButton": {{ newsletter_button | jsonify }}, "newsletterError": {{ newsletter_error | jsonify }}}</script>
   <header class="post-header">
     <h1 class="post-title p-name">{{ page.title | escape }}</h1>
     <p class="post-meta">
@@ -53,7 +53,7 @@ layout: default
       <div id="post-side-notes-list" class="post-side-notes-list"></div>
     </aside>
   </div>
-  <section class="post-footer-notes is-hidden" aria-label="{{ section_notes_label }}">
+  <section class="post-footer-notes is-hidden" data-note-label="{{ note_label | escape }}" data-back-label="{{ back_to_section_label | escape }}" aria-label="{{ section_notes_label }}">
     <h2 class="post-footer-notes-title">{{ section_notes_label }}</h2>
     <ol id="post-footer-notes-list" class="post-footer-notes-list"></ol>
   </section>
@@ -64,9 +64,9 @@ layout: default
         <p class="post-newsletter-copy">{{ newsletter_text }}</p>
       </div>
       <div class="post-newsletter-panel post-newsletter-panel-form">
-        <label class="post-newsletter-label" for="newsletter-email">{{ newsletter_placeholder }}</label>
+        <label class="visually-hidden" for="newsletter-email">{{ newsletter_placeholder }}</label>
         <input id="newsletter-email" class="post-newsletter-input" name="email_address" placeholder="{{ newsletter_placeholder }}" required type="email">
-        <button class="post-newsletter-submit" type="submit">{{ newsletter_button }}</button>
+        <button class="post-newsletter-submit" type="submit" data-sending="{{ translations.newsletter_sending | escape }}">{{ newsletter_button }}</button>
         <p class="post-newsletter-guarantee">{{ newsletter_guarantee }}</p>
         <a class="post-newsletter-powered-by" href="https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic" rel="nofollow noopener noreferrer" target="_blank">Built with Kit</a>
         <p class="post-newsletter-success" data-newsletter-success role="status" hidden>{{ newsletter_success }}</p>
@@ -78,6 +78,5 @@ layout: default
     {% include author.html author=author_profile %}
   {%- endif -%}
   <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
-  <script src="{{ '/assets/post-toc.js' | relative_url }}?v={{ asset_version }}" defer></script>
-  <script src="{{ '/assets/post-page.js' | relative_url }}?v={{ asset_version }}" defer></script>
 </article>
+</div>

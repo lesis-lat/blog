@@ -20,24 +20,35 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973
         with:
           bundler-cache: true
 
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Install Node.js dependencies
+        run: npm ci --ignore-scripts
+
       - name: Set up Pages
-        id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
 
-      - name: Build with Jekyll
-        run: bundle exec jekyll build --baseurl "$BASE_PATH"
+      - name: Build the site
+        run: npm run build
         env:
           JEKYLL_ENV: production
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          include-hidden-files: true
 
   deploy:
     needs: build

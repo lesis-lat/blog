@@ -1,25 +1,27 @@
 .post {
   max-width: 840px;
   margin: 0 auto;
+  padding: clamp(24px, 4vw, 64px) 0 clamp(64px, 7vw, 104px);
 }
 
 .post-header {
   margin-bottom: 48px;
 }
 
-.post-title {
-  margin: 0 0 20px;
-  font-size: clamp(34px, 5vw, 48px);
+.post-header .post-title {
+  max-width: 24ch;
+  margin: 0 auto 26px;
+  color: var(--ink);
+  font-size: clamp(34px, 3.9vw, 56px);
   font-weight: 300;
   line-height: 1.1;
   letter-spacing: -0.02em;
-}
-
-.post-header .post-title {
-  text-align: justify;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .post-meta {
+  text-align: center;
   margin: 0;
   color: var(--muted);
   font-family: var(--mono);
@@ -29,7 +31,6 @@
   text-transform: uppercase;
 }
 
-// Article typography
 .post-reading-layout {
   position: relative;
 }
@@ -37,7 +38,7 @@
 .post-content {
   min-width: 0;
   max-width: 100%;
-  color: #111;
+  color: var(--text);
   font-size: 17px;
   line-height: 1.75;
   overflow-wrap: break-word;
@@ -54,9 +55,9 @@
 .post-content h2,
 .post-content h3,
 .post-content h4 {
+  font-weight: 300;
   color: var(--ink);
   text-align: left;
-  scroll-margin-top: calc(var(--header-h) + 24px);
 }
 
 .post-content h2 {
@@ -96,6 +97,15 @@
   opacity: 0.6;
 }
 
+.post-content ul {
+  list-style: disc;
+}
+
+.post-content ol,
+.post-footer-notes-list {
+  list-style: decimal;
+}
+
 .post-content ul,
 .post-content ol {
   margin: 0 0 1.4em;
@@ -114,7 +124,7 @@
   margin: 2em 0;
   padding: 0 0 0 24px;
   border-left: 1px solid var(--ink);
-  color: #333;
+  color: var(--text);
 }
 
 .post-content blockquote > :last-child {
@@ -157,7 +167,7 @@
 
 .post-content code {
   padding: 0.1em 0.35em;
-  background: var(--paper-soft);
+  background: var(--paper-deep);
   font-family: var(--mono);
   font-size: 0.82em;
 }
@@ -169,7 +179,7 @@
 
 .post-content div.highlighter-rouge {
   margin: 0 0 1.6em;
-  background: var(--paper-soft);
+  background: var(--paper-deep);
   border-left: 2px solid var(--ink);
 }
 
@@ -252,7 +262,6 @@
   text-decoration: none;
 }
 
-// Labels shared by the ask-AI row, the share bar, the sidebar and the notes
 .post-action-label,
 .post-toc-title {
   display: block;
@@ -295,7 +304,7 @@
   text-transform: uppercase;
   cursor: pointer;
   opacity: 1;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, scale 0.15s;
 }
 
 .post-action-link:hover,
@@ -358,13 +367,6 @@
   width: 100%;
 }
 
-.js .post-audio-native {
-  display: none;
-}
-
-html:not(.js) .post-audio-player {
-  display: none;
-}
 
 .post-audio-player {
   display: flex;
@@ -386,6 +388,8 @@ html:not(.js) .post-audio-player {
 }
 
 .post-audio-toggle {
+  display: inline-grid;
+  place-items: center;
   width: 38px;
   background: var(--ink);
   color: var(--paper);
@@ -424,13 +428,71 @@ html:not(.js) .post-audio-player {
   fill: currentColor;
 }
 
+.post-audio-icon {
+  grid-area: 1 / 1;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
 .post-audio-icon-pause,
 .post-audio.is-playing .post-audio-icon-play {
-  display: none;
+  opacity: 0;
+  transform: scale(0.6);
 }
 
 .post-audio.is-playing .post-audio-icon-pause {
-  display: block;
+  opacity: 1;
+  transform: none;
+}
+
+.post-audio.is-loading .post-audio-toggle {
+  animation: loading 1s ease-in-out infinite alternate;
+}
+
+@keyframes loading {
+  to {
+    opacity: 0.4;
+  }
+}
+
+.post-audio-error {
+  margin: 12px 0 0;
+  color: #7f1d1d;
+  font-size: 14px;
+}
+
+.post-audio-error:not([hidden]),
+.post-newsletter-success:not([hidden]),
+.post-newsletter-error:not([hidden]) {
+  animation: message-in 0.3s ease;
+}
+
+@keyframes message-in {
+  from {
+    opacity: 0;
+  }
+}
+
+:is(.post-content :is(h2, h3), .post-footer-note-item):target,
+:is(h2, h3):has(.post-note-marker-link:target) {
+  animation: arrived 1.8s ease;
+}
+
+@keyframes arrived {
+  from, 40% {
+    background: rgba(0, 0, 0, 0.1);
+  }
+}
+
+@media (scripting: enabled) {
+  .post-audio-native {
+    display: none;
+  }
+}
+
+@media (scripting: none) {
+  .post-audio-player.post-audio-player {
+    display: none;
+  }
 }
 
 .post-audio-seek {
@@ -460,7 +522,6 @@ html:not(.js) .post-audio-player {
   text-transform: uppercase;
 }
 
-// Share bar at the end of the article
 .post-share {
   display: flex;
   flex-wrap: wrap;
@@ -471,13 +532,6 @@ html:not(.js) .post-audio-player {
   border-top: 1px solid var(--ink);
 }
 
-.post-share-applause {
-  width: 48px;
-  height: 48px;
-  margin-left: auto;
-}
-
-// Sidebar (wide screens): ask AI, table of contents and section notes
 .post-sidebar,
 .post-side-notes,
 .post-footer-notes {
@@ -554,7 +608,7 @@ html:not(.js) .post-audio-player {
 .post-footer-notes-list {
   margin: 0;
   padding-left: 1.3em;
-  color: #333;
+  color: var(--text);
   font-size: 15px;
   line-height: 1.6;
 }
@@ -574,7 +628,6 @@ html:not(.js) .post-audio-player {
   display: none !important;
 }
 
-// Newsletter: brand panel and form panel
 .post-newsletter {
   margin: 56px 0;
   border: 1px solid var(--ink);
@@ -604,7 +657,7 @@ html:not(.js) .post-audio-player {
   flex-direction: column;
   justify-content: center;
   gap: 12px;
-  background: var(--paper-soft);
+  background: var(--paper-deep);
 }
 
 .post-newsletter-heading {
@@ -622,10 +675,6 @@ html:not(.js) .post-audio-player {
   line-height: 1.55;
 }
 
-.post-newsletter-label {
-  display: none;
-}
-
 .post-newsletter-input {
   width: 100%;
   padding: 14px 16px;
@@ -639,7 +688,7 @@ html:not(.js) .post-audio-player {
 }
 
 .post-newsletter-input::placeholder {
-  color: #757575;
+  color: var(--muted);
 }
 
 .post-newsletter-input:focus {
@@ -658,7 +707,7 @@ html:not(.js) .post-audio-player {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background 0.2s, opacity 0.2s, scale 0.15s;
 }
 
 .post-newsletter-submit:hover {
@@ -666,7 +715,8 @@ html:not(.js) .post-audio-player {
 }
 
 .post-newsletter-submit:disabled {
-  cursor: default;
+  cursor: progress;
+  opacity: 0.6;
 }
 
 .post-newsletter-guarantee,
@@ -707,11 +757,14 @@ html:not(.js) .post-audio-player {
   display: none;
 }
 
-.post-newsletter-form.is-success .post-newsletter-submit {
-  pointer-events: none;
+.post-newsletter-input:user-invalid {
+  border-color: #7f1d1d;
 }
 
-// Author
+.post-newsletter-form.is-success .post-newsletter-submit {
+  display: none;
+}
+
 .about-author {
   display: flex;
   gap: 24px;
@@ -729,18 +782,6 @@ html:not(.js) .post-audio-player {
   width: 88px;
   height: 88px;
   object-fit: cover;
-}
-
-.not-found {
-  max-width: 600px;
-  margin: 10px auto;
-}
-
-.not-found h1 {
-  margin: 30px 0;
-  font-size: 4em;
-  line-height: 1;
-  letter-spacing: -1px;
 }
 
 .author-name {
@@ -872,10 +913,6 @@ html:not(.js) .post-audio-player {
 
   .post-content table {
     white-space: nowrap;
-  }
-
-  .post-share-applause {
-    margin-left: 0;
   }
 
   .post-newsletter-panel {

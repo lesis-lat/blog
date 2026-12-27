@@ -1,0 +1,32 @@
+export interface Redirect {
+  legacy: string[];
+  target: string;
+}
+
+export function parseRedirects(json: string | null | undefined): Redirect[] {
+  try {
+    return JSON.parse(json ?? "[]") as Redirect[];
+  } catch {
+    return [];
+  }
+}
+
+function trimSlashes(path: string): string {
+  return path.replace(/\/+$/, "") || "/";
+}
+
+export function findRedirect(pathname: string, entries: readonly Redirect[]): string | undefined {
+  const path = trimSlashes(pathname);
+  return entries.find(({ legacy, target }) =>
+    legacy.map(trimSlashes).some((old) => old !== trimSlashes(target) && (path === old || path === `${old}.html`)),
+  )?.target;
+}
+
+export function showLanguage(pathname: string, browserLanguage: string): void {
+  const lang = /^\/(en|es)(?:\/|$)/.exec(pathname)?.[1] ?? browserLanguage.slice(0, 2).toLowerCase();
+  const messages = [...document.querySelectorAll<HTMLElement>("[data-not-found-lang]")];
+  const chosen = messages.find((message) => message.dataset.notFoundLang === lang);
+  if (!chosen) return;
+  for (const message of messages) message.hidden = message !== chosen;
+  document.documentElement.lang = chosen.lang;
+}

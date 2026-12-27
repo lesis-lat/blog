@@ -22,7 +22,7 @@
     <span class="post-audio-time" aria-hidden="true"><span data-post-audio-current>0:00</span> / {{ audio_total }}</span>
     <button type="button" class="post-audio-speed" data-post-audio-speed data-label="{{ audio_t.speed }}" aria-label="{{ audio_t.speed }} 1×">1×</button>
   </div>
+  <p class="post-audio-error" data-post-audio-error role="alert" hidden>{{ audio_t.error }}</p>
   <p class="post-audio-notice">{{ audio_t.ai_notice }} · {{ audio_length }}</p>
 </div>
-<script src="{{ '/assets/post-audio.js' | relative_url }}?v={{ asset_version }}" defer></script>
 {%- endif -%}

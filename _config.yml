@@ -37,3 +37,15 @@ exclude:
   - script/
   - README.md
   - SECURITY.md
+  - package.json
+  - package-lock.json
+  - tsconfig.json
+  - "*.config.ts"
+  - stryker.config.json
+  - src/
+  - tools/
+  - tests/
+  - coverage/
+  - reports/
+  - test-results/
+  - playwright-report/
