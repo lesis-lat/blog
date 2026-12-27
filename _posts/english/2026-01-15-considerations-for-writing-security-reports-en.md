@@ -16,7 +16,7 @@ In any information security activity—technical testing, audits, maturity asses
 Security reports document objectives, context, scope, methodology, findings, risks, and recommendations. The amount of information involved is significant, which is why how it is organized and presented is just as important as the content itself. This text does not propose a fixed template, but rather practical guidance to improve the quality of written communication in information security.
 
 
-### Be clear about the objective
+## Be clear about the objective
 
 Every security report should start with a simple question: what was the objective of the assessment? Without a clear answer, the document tends to become a collection of disconnected findings. It is common to focus excessively on technical details. While they are part of the work, the goal of a security assessment is not to demonstrate expertise, but to reduce risk. The report should reflect that intent.
 

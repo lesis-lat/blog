@@ -1,6 +1,6 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import { initNotes } from "../../src/scripts/modules/notes.ts";
-import { wrapTables } from "../../src/scripts/modules/tables.ts";
+import { makeCodeFocusable, wrapTables } from "../../src/scripts/modules/tables.ts";
 import { ensureHeadingIds, initToc } from "../../src/scripts/modules/toc.ts";
 import { find } from "./helpers.ts";
 
@@ -25,6 +25,12 @@ test("tables get a scrolling wrapper in the same place", () => {
   wrapTables(content());
   expect(find("table").parentElement?.className).toBe("table-scroll");
   expect(find(".table-scroll").previousElementSibling?.id).toBe("kept");
+});
+
+test("code blocks can be scrolled with the keyboard", () => {
+  content().insertAdjacentHTML("beforeend", "<pre>code</pre>");
+  makeCodeFocusable(content());
+  expect(find("pre").getAttribute("tabindex")).toBe("0");
 });
 
 test("headings get unique, readable ids", () => {

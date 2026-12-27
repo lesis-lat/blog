@@ -497,6 +497,7 @@
 
 .post-audio-seek {
   flex: 1;
+  height: 24px;
   min-width: 0;
   margin: 0;
   accent-color: var(--ink);
@@ -741,6 +742,7 @@
 .post-newsletter-powered-by,
 .post-newsletter-powered-by:visited {
   align-self: center;
+  padding: 4px 0;
   color: var(--muted);
   font-family: var(--mono);
   font-size: 11px;

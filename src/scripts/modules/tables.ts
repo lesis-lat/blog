@@ -6,3 +6,7 @@ export function wrapTables(content: HTMLElement): void {
     wrapper.append(table);
   }
 }
+
+export function makeCodeFocusable(content: HTMLElement): void {
+  for (const block of content.querySelectorAll("pre")) block.tabIndex = 0;
+}

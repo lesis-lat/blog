@@ -2,12 +2,13 @@ import { initAudioPlayer } from "./modules/audio-player.ts";
 import { initNewsletter } from "./modules/newsletter.ts";
 import { initNotes } from "./modules/notes.ts";
 import { initCopyButton } from "./modules/share.ts";
-import { wrapTables } from "./modules/tables.ts";
+import { makeCodeFocusable, wrapTables } from "./modules/tables.ts";
 import { initToc } from "./modules/toc.ts";
 
 const content = document.querySelector<HTMLElement>(".post-content");
 if (content) {
   wrapTables(content);
+  makeCodeFocusable(content);
   initToc(content);
   initNotes(content);
 }

@@ -1,61 +1,61 @@
 .highlight {
-  .c     { color: #998; font-style: italic }
+  .c     { color: #69695d; font-style: italic }
   .err   { color: #a61717; background-color: #e3d2d2 }
   .k     { font-weight: bold }
   .o     { font-weight: bold }
-  .cm    { color: #998; font-style: italic }
-  .cp    { color: #999; font-weight: bold }
-  .c1    { color: #998; font-style: italic }
-  .cs    { color: #999; font-weight: bold; font-style: italic }
+  .cm    { color: #69695d; font-style: italic }
+  .cp    { color: #626262; font-weight: bold }
+  .c1    { color: #69695d; font-style: italic }
+  .cs    { color: #626262; font-weight: bold; font-style: italic }
   .gd    { color: #000; background-color: #fdd }
   .gd .x { color: #000; background-color: #faa }
   .ge    { font-style: italic }
   .gr    { color: #a00 }
-  .gh    { color: #999 }
+  .gh    { color: #626262 }
   .gi    { color: #000; background-color: #dfd }
   .gi .x { color: #000; background-color: #afa }
-  .go    { color: #888 }
+  .go    { color: #636363 }
   .gp    { color: #555 }
   .gs    { font-weight: bold }
-  .gu    { color: #aaa }
+  .gu    { color: #676767 }
   .gt    { color: #a00 }
   .kc    { font-weight: bold }
   .kd    { font-weight: bold }
   .kp    { font-weight: bold }
   .kr    { font-weight: bold }
   .kt    { color: #458; font-weight: bold }
-  .m     { color: #099 }
-  .s     { color: #d14 }
-  .na    { color: #008080 }
-  .nb    { color: #0086B3 }
+  .m     { color: #007070 }
+  .s     { color: #c40d3a }
+  .na    { color: #007171 }
+  .nb    { color: #006f96 }
   .nc    { color: #458; font-weight: bold }
-  .no    { color: #008080 }
+  .no    { color: #007171 }
   .ni    { color: #800080 }
   .ne    { color: #900; font-weight: bold }
   .nf    { color: #900; font-weight: bold }
   .nn    { color: #555 }
   .nt    { color: #000080 }
-  .nv    { color: #008080 }
+  .nv    { color: #007171 }
   .ow    { font-weight: bold }
-  .w     { color: #bbb }
-  .mf    { color: #099 }
-  .mh    { color: #099 }
-  .mi    { color: #099 }
-  .mo    { color: #099 }
-  .sb    { color: #d14 }
-  .sc    { color: #d14 }
-  .sd    { color: #d14 }
-  .s2    { color: #d14 }
-  .se    { color: #d14 }
-  .sh    { color: #d14 }
-  .si    { color: #d14 }
-  .sx    { color: #d14 }
-  .sr    { color: #009926 }
-  .s1    { color: #d14 }
+  .w     { color: #646464 }
+  .mf    { color: #007070 }
+  .mh    { color: #007070 }
+  .mi    { color: #007070 }
+  .mo    { color: #007070 }
+  .sb    { color: #c40d3a }
+  .sc    { color: #c40d3a }
+  .sd    { color: #c40d3a }
+  .s2    { color: #c40d3a }
+  .se    { color: #c40d3a }
+  .sh    { color: #c40d3a }
+  .si    { color: #c40d3a }
+  .sx    { color: #c40d3a }
+  .sr    { color: #00771a }
+  .s1    { color: #c40d3a }
   .ss    { color: #990073 }
-  .bp    { color: #999 }
-  .vc    { color: #008080 }
-  .vg    { color: #008080 }
-  .vi    { color: #008080 }
-  .il    { color: #099 }
+  .bp    { color: #626262 }
+  .vc    { color: #007171 }
+  .vg    { color: #007171 }
+  .vi    { color: #007171 }
+  .il    { color: #007070 }
 }
