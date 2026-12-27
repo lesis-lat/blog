@@ -1,0 +1,3 @@
+{%- assign cell_value = include.value | plus: 0 -%}
+{%- assign cell_width = cell_value | times: 100.0 | divided_by: include.max | round: 2 -%}
+<div class="chart-cell"><span class="chart-value">{% include chart-number.html value=cell_value money=include.money separator=include.separator %}{% if include.share %} <span class="chart-share">{{ include.share }}%</span>{% endif %}</span><svg class="chart-bar" viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="{{ cell_width }}" height="1"/></svg></div>

@@ -1,0 +1,47 @@
+{%- assign chart = site.data.charts.price_vuln -%}
+{%- assign text = chart.labels[page.lang] | default: chart.labels.en -%}
+{%- assign sep = text.separator -%}
+<figure class="chart" role="group" aria-label="{{ include.alt | escape }}">
+{%- case include.figure -%}
+{%- when "platforms" -%}
+{%- assign sorted = chart.platforms | sort: "programs" | reverse -%}
+{%- assign max = sorted[0].programs -%}
+<table class="chart-table chart-single"><thead><tr><th scope="col">{{ text.platform }}</th><th scope="col">{{ text.programs }}</th></tr></thead><tbody>
+{%- for row in sorted -%}
+<tr><th scope="row">{{ row.name }}</th><td>{% include chart-cell.html value=row.programs max=max separator=sep %}</td></tr>
+{%- endfor -%}
+</tbody></table><p class="chart-note">{{ text.note_count }}</p>
+{%- when "visibility" -%}
+{%- assign total = 0 -%}
+{%- for row in chart.visibility -%}{%- assign total = total | plus: row.programs -%}{%- endfor -%}
+{%- assign max = chart.visibility[0].programs -%}
+<table class="chart-table chart-single"><thead><tr><th scope="col">{{ text.visibility }}</th><th scope="col">{{ text.programs }}</th></tr></thead><tbody>
+{%- for row in chart.visibility -%}
+{%- assign share = row.programs | times: 100.0 | divided_by: total | round -%}
+<tr><th scope="row">{{ text[row.key] }}</th><td>{% include chart-cell.html value=row.programs max=max separator=sep share=share %}</td></tr>
+{%- endfor -%}
+</tbody></table><p class="chart-note">{{ text.note_count }}</p>
+{%- when "medians", "visibility-medians" -%}
+<table class="chart-table chart-grid"><thead><tr><th scope="col">{% if include.figure == "medians" %}{{ text.platform }}{% else %}{{ text.visibility }}{% endif %}</th>{% for severity in chart.severities %}<th scope="col">{{ text[severity] }}</th>{% endfor %}</tr></thead><tbody>
+{%- if include.figure == "medians" -%}
+{%- for row in chart.platforms -%}
+<tr><th scope="row">{{ row.name }}</th>{% for value in row.median %}{% assign column_max = chart.overall[forloop.index0] %}<td>{% include chart-cell.html value=value max=column_max money=true separator=sep %}</td>{% endfor %}</tr>
+{%- endfor -%}
+<tr class="chart-total"><th scope="row">{{ text.overall }}</th>{% for value in chart.overall %}<td>{% include chart-cell.html value=value max=value money=true separator=sep %}</td>{% endfor %}</tr>
+{%- else -%}
+{%- for row in chart.visibility -%}
+<tr><th scope="row">{{ text[row.key] }}</th>{% for value in row.median %}{% assign column_max = chart.overall[forloop.index0] %}<td>{% include chart-cell.html value=value max=column_max money=true separator=sep %}</td>{% endfor %}</tr>
+{%- endfor -%}
+{%- endif -%}
+</tbody></table><p class="chart-note">{{ text.note_median }}</p>
+{%- when "trend" -%}
+{%- assign top = chart.overall | last -%}
+{%- capture reference -%}{%- for value in chart.overall -%}{{ forloop.index0 | times: 25 | plus: 12.5 }},{{ value | times: -88.0 | divided_by: top | plus: 96 | round: 2 }} {% endfor -%}{%- endcapture -%}
+<div class="chart-panels">
+{%- for row in chart.platforms -%}{%- if row.trend -%}
+{% include chart-panel.html name=row.name values=row.median top=top reference=reference short=text.short separator=sep %}
+{%- endif -%}{%- endfor -%}
+{% include chart-panel.html name=text.overall values=chart.overall top=top short=text.short separator=sep %}
+</div><p class="chart-note">{{ text.note_trend }}</p>
+{%- endcase -%}
+</figure>

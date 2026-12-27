@@ -27,6 +27,12 @@ test("tables get a scrolling wrapper in the same place", () => {
   expect(find(".table-scroll").previousElementSibling?.id).toBe("kept");
 });
 
+test("chart tables keep their own layout", () => {
+  content().insertAdjacentHTML("beforeend", '<table class="chart-table"></table>');
+  wrapTables(content());
+  expect(find(".chart-table").parentElement).toBe(content());
+});
+
 test("code blocks can be scrolled with the keyboard", () => {
   content().insertAdjacentHTML("beforeend", "<pre>code</pre>");
   makeCodeFocusable(content());

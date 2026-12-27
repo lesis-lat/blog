@@ -1,0 +1,61 @@
+severities: [low, medium, high, critical]
+overall: [100, 354, 1000, 3000]
+platforms:
+  - { name: HackerOne, programs: 426, median: [100, 500, 1000, 3000], trend: true }
+  - { name: Intigriti, programs: 74, median: [118, 400, 1179, 2948], trend: true }
+  - { name: Bugcrowd, programs: 197, median: [100, 300, 1000, 2500], trend: true }
+  - { name: YesWeHack, programs: 73, median: [59, 118, 590, 1769], trend: true }
+  - { name: BugPay, programs: 3, median: [38, 95, 285, 950] }
+  - { name: BugHunt, programs: 35, median: [38, 95, 285, 475] }
+visibility:
+  - { key: public, programs: 592, median: [100, 354, 1000, 3000] }
+  - { key: private, programs: 216, median: [100, 350, 1000, 2500] }
+labels:
+  en:
+    separator: ","
+    platform: Platform
+    visibility: Visibility
+    programs: Programs
+    overall: Overall
+    public: Public
+    private: Private
+    low: Low
+    medium: Medium
+    high: High
+    critical: Critical
+    short: [Low, Med, High, Crit]
+    note_count: Number of programs analysed
+    note_median: "Median reward in USD, only rewards above zero. Bars are scaled within each severity."
+    note_trend: "Median reward in USD, same scale in every panel. Dashed line: all platforms."
+  pt:
+    separator: "."
+    platform: Plataforma
+    visibility: Visibilidade
+    programs: Programas
+    overall: Geral
+    public: Público
+    private: Privado
+    low: Baixa
+    medium: Média
+    high: Alta
+    critical: Crítica
+    short: [Baixa, Méd, Alta, Crít]
+    note_count: Número de programas analisados
+    note_median: "Mediana da recompensa em USD, somente recompensas acima de zero. Barras em escala dentro de cada severidade."
+    note_trend: "Mediana da recompensa em USD, mesma escala em todos os painéis. Linha tracejada: todas as plataformas."
+  es:
+    separator: "."
+    platform: Plataforma
+    visibility: Visibilidad
+    programs: Programas
+    overall: General
+    public: Público
+    private: Privado
+    low: Baja
+    medium: Media
+    high: Alta
+    critical: Crítica
+    short: [Baja, Med, Alta, Crít]
+    note_count: Número de programas analizados
+    note_median: "Mediana de la recompensa en USD, solo recompensas superiores a cero. Barras a escala dentro de cada severidad."
+    note_trend: "Mediana de la recompensa en USD, misma escala en todos los paneles. Línea discontinua: todas las plataformas."
