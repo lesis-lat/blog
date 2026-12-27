@@ -327,12 +327,12 @@ vulnerability-state-machine:
 writing-security-reports:
   en:
     url: "/assets/audio/writing-security-reports/en.mp3"
-    hash: 95f9957ed1ee1ae0
-    duration: 455
-    size: 3639606
+    hash: baf42daa1e2b696f
+    duration: 454
+    size: 3632035
     model: eleven_v4
     voice: ZoiZ8fuDWInAcwPXaVeq
-    generated_at: '2026-10-12T14:14:51Z'
+    generated_at: '2026-12-27T13:38:12Z'
   es:
     url: "/assets/audio/writing-security-reports/es.mp3"
     hash: 5d280ccb127c9a3f
