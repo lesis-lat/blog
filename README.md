@@ -7,7 +7,7 @@ This is the official blog for LESIS, a research laboratory focused on informatio
 ## Technology Stack
 
 - Jekyll 4.4 - Static site generator, built by GitHub Actions
-- Ruby 3.2 (`.ruby-version`, pinned by `Gemfile.lock`)
+- Ruby 4.0 (`.ruby-version`, pinned by `Gemfile.lock`)
 - SCSS - Stylesheet language, compiled by Jekyll
 - TypeScript - Scripts, bundled and minified by esbuild
 - Vitest, Stryker and Playwright - Unit, mutation and end-to-end tests
@@ -51,7 +51,7 @@ This is the official blog for LESIS, a research laboratory focused on informatio
 
 ### Prerequisites
 
-- Ruby 3.2 (the version in `.ruby-version`)
+- Ruby 4.0 (the version in `.ruby-version`)
 - Bundler
 - Node.js (the version in `.nvmrc`)
 

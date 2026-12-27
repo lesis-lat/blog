@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.18"
+    "node": ">=26"
   },
   "scripts": {
     "build": "npm run build:scripts && npm run build:site && npm run build:html",
@@ -27,5 +27,8 @@
     "jsdom": "31.3.0",
     "typescript": "7.1.2",
     "vitest": "5.1.2"
+  },
+  "overrides": {
+    "minimatch": "11.0.28"
   }
 }
