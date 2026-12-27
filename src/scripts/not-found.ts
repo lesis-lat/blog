@@ -5,7 +5,8 @@ const entries = parseRedirects(document.getElementById("not-found-redirects")?.t
 const target = findRedirect(window.location.pathname, entries);
 if (target && target.startsWith("/")) {
   const url = new URL(target, window.location.origin);
-  if (url.origin === window.location.origin) {
-    window.location.replace(`${url.pathname}${url.search}${url.hash}`);
+  const safePathPattern = /^\/[A-Za-z0-9._~!$&'()*+,;=:@/-]*$/;
+  if (url.origin === window.location.origin && safePathPattern.test(url.pathname)) {
+    window.location.replace(url.pathname);
   }
 }
